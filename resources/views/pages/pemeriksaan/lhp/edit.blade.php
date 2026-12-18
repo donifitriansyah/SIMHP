@@ -145,7 +145,7 @@
 
                         </div>
 
-                         <div class="col-md-6 mb-3">
+                        <div class="col-md-6 mb-3">
                             <label class="form-label">
                                 Jenis Laporan
                             </label>
@@ -510,6 +510,8 @@
 
 
 
+
+
                     </div>
 
 
@@ -517,12 +519,6 @@
 
 
             </div>
-
-
-
-
-
-
 
             {{-- Jenis Pemeriksaan --}}
 
@@ -600,6 +596,117 @@
 
 
         </form>
+
+
+        {{-- DOKUMEN LHP --}}
+        <div class="card shadow-sm border-0 mb-4 mt-4">
+
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Dokumen LHP
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                @if ($lhp->dokumen->count() > 0)
+                    <form action="{{ route('lhp.dokumen.destroy', $lhp->id) }}" method="POST" id="formHapusDokumen">
+
+                        @csrf
+                        @method('DELETE')
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <div>
+                                <strong>Dokumen tersimpan</strong>
+                                <br>
+                                <small class="text-muted">
+                                    Pilih dokumen yang ingin dihapus.
+                                </small>
+                            </div>
+
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return konfirmasiHapusDokumen()">
+
+                                <i class="bi bi-trash"></i>
+                                Hapus Pilihan
+
+                            </button>
+
+                        </div>
+
+                        <div class="list-group">
+
+                            @foreach ($lhp->dokumen as $dokumen)
+                                <label class="list-group-item d-flex align-items-center gap-3">
+
+                                    <input type="checkbox" class="form-check-input checkbox-dokumen" name="dokumen_ids[]"
+                                        value="{{ $dokumen->id }}">
+
+                                    <i class="bi bi-file-earmark-pdf fs-3 text-danger"></i>
+
+                                    <div class="flex-grow-1">
+
+                                        <strong>
+                                            {{ $dokumen->nama_file }}
+                                        </strong>
+
+                                        <br>
+
+                                        <small class="text-muted">
+                                            {{ strtoupper($dokumen->tipe_file) }}
+                                        </small>
+
+                                    </div>
+
+                                    <a href="{{ route('lhp.dokumen.lihat', [
+                                        'lhp' => $lhp->id,
+                                        'dokumen' => $dokumen->id,
+                                    ]) }}"
+                                        target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
+
+                                        <i class="bi bi-eye"></i>
+                                        Lihat
+
+                                    </a>
+
+                                </label>
+                            @endforeach
+
+                        </div>
+
+                    </form>
+                @else
+                    <div class="alert alert-secondary mb-0">
+                        <i class="bi bi-info-circle"></i>
+                        Belum ada dokumen LHP yang diunggah.
+                    </div>
+                @endif
+
+            </div>
+
+        </div>
+
+        <script>
+            function konfirmasiHapusDokumen() {
+
+                const terpilih = document.querySelectorAll(
+                    '.checkbox-dokumen:checked'
+                ).length;
+
+                if (terpilih === 0) {
+                    alert('Silakan pilih dokumen yang ingin dihapus.');
+                    return false;
+                }
+
+                return confirm(
+                    'Apakah Anda yakin ingin menghapus ' +
+                    terpilih +
+                    ' dokumen yang dipilih?'
+                );
+            }
+        </script>
 
 
     </div>

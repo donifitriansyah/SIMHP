@@ -49,6 +49,14 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/lhp/{lhp}/cetak', [LhpController::class, 'cetak'])
         ->name('lhp.cetak');
 
+    Route::delete(
+        '/lhp/{lhp}/dokumen',
+        [LhpController::class, 'hapusDokumen']
+    )->name('lhp.dokumen.destroy');
+
+    Route::get('/lhp/{lhp}/dokumen/{dokumen}/lihat',
+    [LhpController::class, 'lihatDokumen']
+)->name('lhp.dokumen.lihat');
 
 
     Route::get('/dashboard/eksternal', [DashboardController::class, 'index'])

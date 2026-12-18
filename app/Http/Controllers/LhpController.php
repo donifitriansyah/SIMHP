@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
 use App\Models\Auditee;
+use App\Models\DokumenLhp;
 use App\Models\EditRequest;
 use App\Models\Irban;
 use App\Models\Lhp;
@@ -12,6 +13,7 @@ use App\Models\PejabatAuditee;
 use App\Models\PenandatanganLaporan;
 use App\Models\PihakKetiga;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class LhpController extends Controller
@@ -366,6 +368,56 @@ class LhpController extends Controller
                 'jenis'
             )
         );
+    }
+
+    public function hapusDokumen(Request $request, Lhp $lhp)
+    {
+        $request->validate([
+            'dokumen_ids' => 'required|array|min:1',
+            'dokumen_ids.*' => 'required|integer|distinct',
+        ]);
+
+        $dokumens = $lhp->dokumen()
+            ->whereIn('id', $request->dokumen_ids)
+            ->get();
+
+        if ($dokumens->count() !== count($request->dokumen_ids)) {
+            return back()->with('error', 'Dokumen tidak ditemukan.');
+        }
+
+        foreach ($dokumens as $dokumen) {
+
+            Storage::disk('public')->delete($dokumen->path_file);
+
+            $dokumen->delete();
+        }
+
+        return back()->with(
+            'success',
+            'Dokumen berhasil dihapus.'
+        );
+    }
+
+    public function lihatDokumen(Lhp $lhp, DokumenLhp $dokumen)
+    {
+        // Pastikan dokumen milik LHP yang diminta
+        abort_unless($dokumen->lhp_id == $lhp->id, 404);
+
+        $disk = Storage::disk('public');
+
+        // Pastikan file tersedia
+        abort_unless($disk->exists($dokumen->path_file), 404);
+
+        $path = $disk->path($dokumen->path_file);
+
+        $mimeType = $disk->mimeType($dokumen->path_file);
+
+        return response()->file($path, [
+            'Content-Type' => $mimeType,
+            'Content-Disposition' => 'inline; filename="' .
+                str_replace('"', '', basename($dokumen->nama_file)) . '"',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function belumLengkap(Request $request)
@@ -922,20 +974,19 @@ class LhpController extends Controller
     public function edit(Lhp $lhp)
     {
         $lhp->load([
-            'pejabatAuditees',
+            'pejabatAuditees.pejabatAuditee',
             'pihakKetigas',
-            'objekPemeriksaans'
+            'objekPemeriksaans',
+            'dokumen'
         ]);
 
         $irbans = Irban::all();
         $auditees = Auditee::all();
         $pihakKetigas = PihakKetiga::all();
 
-
         $jenis = $lhp->instansi_pemeriksa == 'Itkab'
             ? 'internal'
             : 'eksternal';
-
 
         return view(
             'pages.pemeriksaan.lhp.edit',
