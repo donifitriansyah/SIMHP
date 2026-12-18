@@ -248,83 +248,63 @@
                                         </small>
 
 
-                                        <table style="width:100%;border-collapse:collapse;font-size:9px">
 
+                                        <table
+                                            style="width:100%;border-collapse:collapse;font-size:9px;table-layout:fixed">
+                                            <colgroup>
+                                                <col style="width:35px">
+                                                <col>
+                                                <col style="width:110px">
+                                            </colgroup>
 
                                             <tr>
-
-                                                <th style="border:1px solid #000">
+                                                <th style="border:1px solid #000;text-align:center">
                                                     No
                                                 </th>
-
                                                 <th style="border:1px solid #000">
                                                     Nama
                                                 </th>
-
-
-                                                <th style="border:1px solid #000">
+                                                <th style="border:1px solid #000;text-align:center">
                                                     Nilai
                                                 </th>
-
                                             </tr>
-
 
                                             @php
                                                 $total = 0;
                                             @endphp
-
 
                                             @foreach ($temuan->detailFinansial as $detail)
                                                 @php
                                                     $total += $detail->nilai_temuan;
                                                 @endphp
 
-
                                                 <tr>
-
-                                                    <td style="border:1px solid #000">
+                                                    <td style="border:1px solid #000;text-align:center">
                                                         {{ $loop->iteration }}
                                                     </td>
 
-
                                                     <td style="border:1px solid #000">
-
                                                         {{ $detail->nama_pihak }}
-
                                                     </td>
 
-
-                                                    <td style="border:1px solid #000;text-align:right">
-
+                                                    <td
+                                                        style="border:1px solid #000;text-align:right;white-space:nowrap">
                                                         Rp {{ number_format($detail->nilai_temuan, 0, ',', '.') }}
-
                                                     </td>
-
-
                                                 </tr>
                                             @endforeach
 
-
                                             <tr>
-
                                                 <td colspan="2" style="border:1px solid #000;text-align:right">
-
                                                     <b>Total</b>
-
                                                 </td>
 
-
-                                                <td style="border:1px solid #000;text-align:right">
-
+                                                <td style="border:1px solid #000;text-align:right;white-space:nowrap">
                                                     <b>
                                                         Rp {{ number_format($total, 0, ',', '.') }}
                                                     </b>
-
                                                 </td>
-
                                             </tr>
-
-
                                         </table>
                                     @endif
 
