@@ -228,15 +228,16 @@
                                         {{ $temuan->created_at ? $temuan->created_at->format('d-m-Y') : '-' }}
                                     </small>
 
-                                    <br>
 
+                                    @if (!empty($temuan->administrasi))
+                                        <br>
+                                        {{ $temuan->administrasi }}
+                                    @endif
 
-
-                                    {{ $temuan->administrasi }}
-                                    <br>
-                                    <br>
-                                    {{ $temuan->uraian_temuan }}
-
+                                    @if (!empty($temuan->uraian_temuan))
+                                        <br>
+                                        {{ $temuan->uraian_temuan }}
+                                    @endif
 
 
                                     {{-- FINANSIAL --}}
@@ -358,6 +359,7 @@
 
                                     {{ $tl->narasi ?? '-' }}
                                 @else
+                                <br>
                                     Belum ada tindak lanjut
                                 @endif
 
@@ -380,7 +382,7 @@
 
                                     @endphp
 
-
+                                    <br>
                                     {{ $status?->status?->nama_status ?? '-' }}
 
 
@@ -392,7 +394,7 @@
 
 
                             <td>
-
+                                <br>
                                 {{ $tl?->validator ?? '-' }}
 
                             </td>
@@ -400,7 +402,7 @@
 
 
                             <td>
-
+                                <br>
                                 {{ $tl?->keterangan ?? '-' }}
 
                             </td>
