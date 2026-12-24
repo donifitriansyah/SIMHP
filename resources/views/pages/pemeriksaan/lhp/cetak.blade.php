@@ -76,6 +76,38 @@
         tr {
             page-break-inside: avoid;
         }
+
+        /* Semua isi kolom tabel dimulai dari atas */
+        table td {
+            vertical-align: top;
+        }
+
+        /* Mengatur paragraf HTML dari Quill */
+        td p {
+            margin-top: 0 !important;
+            margin-bottom: 4px !important;
+            padding: 0;
+            line-height: 1.3;
+        }
+
+        /* Tanggal rekomendasi dan temuan */
+        td small {
+            display: block;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        /* Mengatur isi rekomendasi */
+        .nowrap {
+            vertical-align: top;
+            text-align: left;
+            overflow-wrap: break-word;
+        }
+
+        /* Mengatur jarak antarbaris */
+        td {
+            line-height: 1.3;
+        }
     </style>
 
 </head>
@@ -230,12 +262,12 @@
 
 
                                     @if (!empty($temuan->administrasi))
-                                        <br>
+
                                         {{ $temuan->administrasi }}
                                     @endif
 
                                     @if (!empty($temuan->uraian_temuan))
-                                        <br>
+                                        
                                         {{ $temuan->uraian_temuan }}
                                     @endif
 
@@ -330,10 +362,9 @@
                                     </small>
 
 
-                                    <br>
 
 
-                                    {{ $rekomendasi->uraian_rekomendasi }}
+                                    {!! $rekomendasi->uraian_rekomendasi !!}
 
 
                                 </td>
@@ -359,7 +390,7 @@
 
                                     {{ $tl->narasi ?? '-' }}
                                 @else
-                                <br>
+                                    <br>
                                     Belum ada tindak lanjut
                                 @endif
 
