@@ -16,7 +16,7 @@ class PenandatanganLaporanController extends Controller
 
         $data = PenandatanganLaporan::orderBy('jabatan')->get();
 
-        $bisaTambah = $data->count() < 2;
+        $bisaTambah = $data->count() < 3;
 
         return view(
             'pages.master-data.penandatangan.index',
@@ -27,7 +27,7 @@ class PenandatanganLaporanController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'jabatan' => 'required|in:Inspektur,Sekretaris',
+            'jabatan' => 'required|in:Inspektur,Sekretaris,PLH',
             'nama' => 'required|string|max:255',
             'golongan' => 'required|string|max:50',
             'nip' => 'required|string|max:30',

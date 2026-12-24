@@ -274,9 +274,9 @@ class TemuanController extends Controller
                         'pihak_lain_id' => null,
 
                         'nilai_temuan' => str_replace(
+                            ',',
                             '.',
-                            '',
-                            $nilai
+                            str_replace('.', '', $nilai)
                         ),
 
                     ];

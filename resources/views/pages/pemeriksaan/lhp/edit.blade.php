@@ -153,8 +153,11 @@
                             <select name="jenis_laporan" class="form-select" required>
                                 <option value="LHP" @selected($lhp->jenis_laporan == 'LHP')>LHP</option>
                                 <option value="LHA" @selected($lhp->jenis_laporan == 'LHA')>LHA</option>
-                                <option value="LHE" @selected($lhp->jenis_laporan == 'LHR')>LHE</option>
+                                <option value="LHE" @selected($lhp->jenis_laporan == 'LHE')>LHE</option>
                                 <option value="LHR" @selected($lhp->jenis_laporan == 'LHR')>LHR</option>
+                                <option value="LHM" @selected($lhp->jenis_laporan == 'LHM')>LHM</option>
+                                <option value="LHT" @selected($lhp->jenis_laporan == 'LHT')>LHT</option>
+                                <option value="LHK" @selected($lhp->jenis_laporan == 'LHK')>LHK</option>
                             </select>
                         </div>
 
@@ -560,6 +563,9 @@
                         </option>
                         <option value="KETAATAN" {{ $lhp->jenis_pemeriksaan == 'KETAATAN' ? 'selected' : '' }}>
                             Ketaatan
+                        </option>
+                        <option value="MONEV" {{ $lhp->jenis_pemeriksaan == 'MONEV' ? 'selected' : '' }}>
+                            Monev
                         </option>
 
 

@@ -294,7 +294,7 @@
                     <td align="right">
 
 
-                        Rp {{ number_format($items->sum('nilai_temuan'), 0, ',', '.') }}
+                        Rp {{ number_format($items->sum('nilai_temuan'), 2, ',', '.') }}
 
 
                     </td>

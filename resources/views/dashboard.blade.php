@@ -306,7 +306,7 @@
                                 <h4 class="fw-bold mt-2 text-danger">
 
                                     Rp
-                                    {{ number_format($totalKerugian, 0, ',', '.') }}
+                                    {{ number_format($totalKerugian, 2, ',', '.') }}
 
                                 </h4>
 
@@ -361,7 +361,7 @@
 
 
                                     Rp
-                                    {{ number_format($totalPengembalian, 0, ',', '.') }}
+                                    {{ number_format($totalPengembalian, 2, ',', '.') }}
 
 
                                 </h4>
@@ -409,7 +409,7 @@
                                 <h4 class="fw-bold mt-2 text-warning">
 
                                     Rp
-                                    {{ number_format($sisaKerugian, 0, ',', '.') }}
+                                    {{ number_format($sisaKerugian, 2, ',', '.') }}
 
                                 </h4>
 

@@ -573,7 +573,7 @@
 
                                                                         <td class="text-end">
                                                                             Rp
-                                                                            {{ number_format($detail->nilai_temuan, 0, ',', '.') }}
+                                                                            {{ number_format($detail->nilai_temuan, 2, ',', '.') }}
                                                                         </td>
 
 
@@ -593,7 +593,7 @@
                                                                     <th class="text-end">
 
                                                                         Rp
-                                                                        {{ number_format($temuan->detailFinansial->sum('nilai_temuan'), 0, ',', '.') }}
+                                                                        {{ number_format($temuan->detailFinansial->sum('nilai_temuan'), 2, ',', '.') }}
 
                                                                     </th>
 
@@ -700,7 +700,7 @@
 
                                                     <p>
 
-                                                        {{ $rekomendasi->uraian_rekomendasi }}
+                                                        {!! $rekomendasi->uraian_rekomendasi !!}
 
                                                     </p>
 
@@ -736,7 +736,7 @@
                                                         <p class="fw-bold">
 
                                                             Rp
-                                                            {{ number_format($rekomendasi->nilai_pajak ?? 0, 0, ',', '.') }}
+                                                            {{ number_format($rekomendasi->nilai_pajak ?? 0, 2, ',', '.') }}
 
                                                         </p>
 
@@ -879,7 +879,7 @@
                                                                     <p>
 
                                                                         Rp
-                                                                        {{ number_format($tl->nilai_setor_pajak ?? 0, 0, ',', '.') }}
+                                                                        {{ number_format($tl->nilai_setor_pajak ?? 0, 2, ',', '.') }}
 
                                                                     </p>
 

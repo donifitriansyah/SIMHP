@@ -168,14 +168,14 @@
 
                     <td class="text-right">
 
-                        Rp {{ number_format($lhp->jumlah_dana_diawasi, 0, ',', '.') }}
+                        Rp {{ number_format($lhp->jumlah_dana_diawasi, 2, ',', '.') }}
 
                     </td>
 
 
                     <td class="text-right">
 
-                        Rp {{ number_format($nilaiTemuan, 0, ',', '.') }}
+                        Rp {{ number_format($nilaiTemuan, 2, ',', '.') }}
 
                     </td>
 

@@ -188,7 +188,7 @@
                                     <td class="text-end">
 
                                         Rp
-                                        {{ number_format($temuan->nilai_kerugian, 0, ',', '.') }}
+                                        {{ number_format($temuan->nilai_kerugian, 2, ',', '.') }}
 
                                     </td>
 

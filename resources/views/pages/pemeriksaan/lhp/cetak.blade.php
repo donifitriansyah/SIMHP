@@ -290,7 +290,7 @@
 
                                                     <td
                                                         style="border:1px solid #000;text-align:right;white-space:nowrap">
-                                                        Rp {{ number_format($detail->nilai_temuan, 0, ',', '.') }}
+                                                        Rp {{ number_format($detail->nilai_temuan, 2, ',', '.') }}
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -302,7 +302,7 @@
 
                                                 <td style="border:1px solid #000;text-align:right;white-space:nowrap">
                                                     <b>
-                                                        Rp {{ number_format($total, 0, ',', '.') }}
+                                                        Rp {{ number_format($total, 2, ',', '.') }}
                                                     </b>
                                                 </td>
                                             </tr>

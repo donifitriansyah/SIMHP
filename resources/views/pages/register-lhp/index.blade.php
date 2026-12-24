@@ -289,7 +289,7 @@
 
 
                                         Rp
-                                        {{ number_format($lhp->jumlah_dana_diawasi, 0, ',', '.') }}
+                                        {{ number_format($lhp->jumlah_dana_diawasi, 2, ',', '.') }}
 
                                     </td>
 
@@ -318,7 +318,7 @@
                                     <td class="text-end">
 
                                         Rp
-                                        {{ number_format($totalTemuan, 0, ',', '.') }}
+                                        {{ number_format($totalTemuan, 2, ',', '.') }}
 
                                     </td>
 

@@ -365,33 +365,33 @@
 
 
                             <td>
-                                Rp {{ number_format($item['kerugian'], 0, ',', '.') }}
+                                Rp {{ number_format($item['kerugian'], 2, ',', '.') }}
                             </td>
 
 
                             <td>
-                                Rp {{ number_format($item['disetor'], 0, ',', '.') }}
+                                Rp {{ number_format($item['disetor'], 2, ',', '.') }}
                             </td>
 
 
                             <td>
-                                Rp {{ number_format($item['sisa'], 0, ',', '.') }}
+                                Rp {{ number_format($item['sisa'], 2, ',', '.') }}
                             </td>
 
 
 
                             <td>
-                                Rp {{ number_format($item['pajak'], 0, ',', '.') }}
+                                Rp {{ number_format($item['pajak'], 2, ',', '.') }}
                             </td>
 
 
                             <td>
-                                Rp {{ number_format($item['pajak_disetor'], 0, ',', '.') }}
+                                Rp {{ number_format($item['pajak_disetor'], 2, ',', '.') }}
                             </td>
 
 
                             <td>
-                                Rp {{ number_format($item['pajak_sisa'], 0, ',', '.') }}
+                                Rp {{ number_format($item['pajak_sisa'], 2, ',', '.') }}
                             </td>
 
 
@@ -444,32 +444,32 @@
 
 
                         <td>
-                            Rp {{ number_format($totalKerugian, 0, ',', '.') }}
+                            Rp {{ number_format($totalKerugian, 2, ',', '.') }}
                         </td>
 
 
                         <td>
-                            Rp {{ number_format($totalDisetor, 0, ',', '.') }}
+                            Rp {{ number_format($totalDisetor, 2, ',', '.') }}
                         </td>
 
 
                         <td>
-                            Rp {{ number_format($totalSisa, 0, ',', '.') }}
+                            Rp {{ number_format($totalSisa, 2, ',', '.') }}
                         </td>
 
 
                         <td>
-                            Rp {{ number_format($totalPajak, 0, ',', '.') }}
+                            Rp {{ number_format($totalPajak, 2, ',', '.') }}
                         </td>
 
 
                         <td>
-                            Rp {{ number_format($totalPajakDisetor, 0, ',', '.') }}
+                            Rp {{ number_format($totalPajakDisetor, 2, ',', '.') }}
                         </td>
 
 
                         <td>
-                            Rp {{ number_format($totalPajakSisa, 0, ',', '.') }}
+                            Rp {{ number_format($totalPajakSisa, 2, ',', '.') }}
                         </td>
 
 

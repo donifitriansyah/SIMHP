@@ -182,6 +182,9 @@
                                 <option value="LHA">LHA</option>
                                 <option value="LHE">LHE</option>
                                 <option value="LHR">LHR</option>
+                                <option value="LHM">LHM</option>
+                                <option value="LHT">LHT</option>
+                                <option value="LHK">LHK</option>
 
                             </select>
                         </div>
@@ -437,6 +440,57 @@
 
                         </div>
 
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Jenis Pemeriksaan
+                            </label>
+
+                            <select name="jenis_pemeriksaan" class="form-select" required>
+
+                                <option value="">
+                                    Pilih Jenis Pemeriksaan
+                                </option>
+
+
+                                <option value="PKPT">
+                                    PKPT
+                                </option>
+
+
+                                <option value="PDTT">
+                                    PDTT
+                                </option>
+
+
+                                <option value="KASUS">
+                                    KASUS
+                                </option>
+
+
+                                <option value="KINERJA">
+                                    KINERJA
+                                </option>
+
+
+                                <option value="KETAATAN">
+                                    KETAATAN
+                                </option>
+
+
+                                <option value="SPI">
+                                    SPI
+                                </option>
+
+                                <option value="MONEV">
+                                    MONEV
+                                </option>
+
+
+                            </select>
+
+                        </div>
+
                     </div>
 
 
@@ -445,71 +499,6 @@
 
             </div>
 
-
-
-
-
-            {{-- Jenis Pemeriksaan --}}
-            <div class="card border-0 shadow-sm mb-4">
-
-
-                <div class="card-header">
-
-                    <h5 class="mb-0">
-                        Jenis Pemeriksaan
-                    </h5>
-
-                </div>
-
-
-
-                <div class="card-body">
-
-
-                    <select name="jenis_pemeriksaan" class="form-select" required>
-
-                        <option value="">
-                            Pilih Jenis Pemeriksaan
-                        </option>
-
-
-                        <option value="PKPT">
-                            PKPT
-                        </option>
-
-
-                        <option value="PDTT">
-                            PDTT
-                        </option>
-
-
-                        <option value="KASUS">
-                            KASUS
-                        </option>
-
-
-                        <option value="KINERJA">
-                            KINERJA
-                        </option>
-
-
-                        <option value="KETAATAN">
-                            KETAATAN
-                        </option>
-
-
-                        <option value="SPI">
-                            SPI
-                        </option>
-
-
-                    </select>
-
-
-                </div>
-
-
-            </div>
 
 
 

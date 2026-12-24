@@ -184,11 +184,11 @@
                                 </td>
 
                                 <td class="text-end">
-                                    Rp {{ number_format($item['pengembalian'], 0, ',', '.') }}
+                                    Rp {{ number_format($item['pengembalian'], 2, ',', '.') }}
                                 </td>
 
                                 <td class="text-end">
-                                    Rp {{ number_format($item['pajak'], 0, ',', '.') }}
+                                    Rp {{ number_format($item['pajak'], 2, ',', '.') }}
                                 </td>
 
                                 <td class="text-center">
@@ -209,7 +209,7 @@
 
                             @empty
 
-                                
+
                             @endforelse
 
                         </tbody>

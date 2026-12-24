@@ -204,7 +204,7 @@
 
                                     <td class="text-end">
 
-                                        Rp {{ number_format($tl->nilai_pengembalian ?? 0, 0, ',', '.') }}
+                                        Rp {{ number_format($tl->nilai_pengembalian ?? 0, 2, ',', '.') }}
 
                                     </td>
 
@@ -212,7 +212,7 @@
 
                                     <td class="text-end">
 
-                                        Rp {{ number_format($tl->nilai_setor_pajak ?? 0, 0, ',', '.') }}
+                                        Rp {{ number_format($tl->nilai_setor_pajak ?? 0, 2, ',', '.') }}
 
                                     </td>
 

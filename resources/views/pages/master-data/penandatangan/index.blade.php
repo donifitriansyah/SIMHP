@@ -81,6 +81,11 @@
                                                 Sekretaris
                                             </option>
 
+                                            <option value="PLH"
+                                                {{ in_array('PLH', $jabatanTerpakai) ? 'disabled' : '' }}>
+                                                PLH 
+                                            </option>
+
                                         </select>
                                     </div>
 
@@ -265,8 +270,8 @@
                                                         Edit Penandatangan
                                                     </h5>
 
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal">
-                                                    </button>
+                                                    <button type="button" class="btn-close"
+                                                        data-bs-dismiss="modal"></button>
                                                 </div>
 
                                                 <div class="modal-body">
@@ -280,8 +285,36 @@
                                                     <div class="mb-3">
                                                         <label class="form-label">Jabatan</label>
 
-                                                        <input type="text" name="jabatan" class="form-control"
-                                                            value="{{ $item->jabatan }}" readonly>
+                                                        <select name="jabatan" class="form-select" required>
+
+                                                            <option value="">-- Pilih Jabatan --</option>
+
+                                                            @php
+                                                                $jabatanTerpakai = $data
+                                                                    ->where('id', '!=', $item->id)
+                                                                    ->pluck('jabatan')
+                                                                    ->toArray();
+                                                            @endphp
+
+                                                            <option value="Inspektur"
+                                                                {{ $item->jabatan == 'Inspektur' ? 'selected' : '' }}
+                                                                {{ in_array('Inspektur', $jabatanTerpakai) ? 'disabled' : '' }}>
+                                                                Inspektur
+                                                            </option>
+
+                                                            <option value="Sekretaris"
+                                                                {{ $item->jabatan == 'Sekretaris' ? 'selected' : '' }}
+                                                                {{ in_array('Sekretaris', $jabatanTerpakai) ? 'disabled' : '' }}>
+                                                                Sekretaris
+                                                            </option>
+
+                                                            <option value="PLH"
+                                                                {{ $item->jabatan == 'PLH' ? 'selected' : '' }}
+                                                                {{ in_array('PLH', $jabatanTerpakai) ? 'disabled' : '' }}>
+                                                                PLH
+                                                            </option>
+
+                                                        </select>
                                                     </div>
 
                                                     <div class="mb-3">
@@ -300,7 +333,6 @@
                                                         <label class="form-label">Status</label>
 
                                                         <select name="status" class="form-select">
-
                                                             <option value="1" {{ $item->status ? 'selected' : '' }}>
                                                                 Aktif
                                                             </option>
@@ -308,7 +340,6 @@
                                                             <option value="0" {{ !$item->status ? 'selected' : '' }}>
                                                                 Nonaktif
                                                             </option>
-
                                                         </select>
                                                     </div>
 

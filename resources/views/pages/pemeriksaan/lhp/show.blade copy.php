@@ -142,7 +142,7 @@
                     </label>
 
                     <h6>
-                        Rp {{ number_format($lhp->jumlah_dana_diawasi, 0, ',', '.') }}
+                        Rp {{ number_format($lhp->jumlah_dana_diawasi, 2, ',', '.') }}
                     </h6>
 
                 </div>
@@ -395,7 +395,7 @@
                             <p class="fw-bold">
 
                                 Rp
-                                {{ number_format($temuan->nilai_kerugian, 0, ',', '.') }}
+                                {{ number_format($temuan->nilai_kerugian, 2, ',', '.') }}
 
                             </p>
 
@@ -529,7 +529,7 @@
 
                                 <p class="fw-bold">
 
-                                    Rp {{ number_format($rekomendasi->nilai_finansial ?? 0, 0, ',', '.') }}
+                                    Rp {{ number_format($rekomendasi->nilai_finansial ?? 0, 2, ',', '.') }}
 
                                 </p>
 
@@ -651,7 +651,7 @@
 
                                         <p>
                                             Rp
-                                            {{ number_format($tl->nilai_pengembalian ?? 0, 0, ',', '.') }}
+                                            {{ number_format($tl->nilai_pengembalian ?? 0, 2, ',', '.') }}
                                         </p>
 
 
@@ -670,7 +670,7 @@
 
                                         <p>
                                             Rp
-                                            {{ number_format($tl->nilai_setor_pajak ?? 0, 0, ',', '.') }}
+                                            {{ number_format($tl->nilai_setor_pajak ?? 0, 2, ',', '.') }}
                                         </p>
 
 

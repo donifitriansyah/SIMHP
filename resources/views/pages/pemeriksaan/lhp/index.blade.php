@@ -221,6 +221,18 @@
                                 LHR
                             </option>
 
+                            <option value="LHM" {{ request('jenis_laporan') == 'LHM' ? 'selected' : '' }}>
+                                LHM
+                            </option>
+
+                            <option value="LHT" {{ request('jenis_laporan') == 'LHT' ? 'selected' : '' }}>
+                                LHT
+                            </option>
+
+                            <option value="LHK" {{ request('jenis_laporan') == 'LHK' ? 'selected' : '' }}>
+                                LHK
+                            </option>
+
                         </select>
 
                     </div>
@@ -389,453 +401,403 @@
 
                 <table class="table table-hover align-middle" id="dataTable">
 
-    <thead class="table-light">
-        <tr>
+                    <thead class="table-light">
+                        <tr>
 
-            <th width="5%">No</th>
+                            <th width="5%">No</th>
 
-            <th>Jenis</th>
+                            <th>Jenis</th>
 
-            <th>Nomor Laporan</th>
+                            <th>Nomor Laporan</th>
 
-            @if ($jenis == 'eksternal')
-                <th>Instansi Pemeriksa</th>
-            @endif
+                            @if ($jenis == 'eksternal')
+                                <th>Instansi Pemeriksa</th>
+                            @endif
 
-            <th>Irban</th>
+                            <th>Irban</th>
 
-            @if ($jenis == 'internal')
-                <th>Auditee</th>
-            @endif
+                            @if ($jenis == 'internal')
+                                <th>Auditee</th>
+                            @endif
 
-            <th>Objek Pemeriksaan</th>
+                            <th>Objek Pemeriksaan</th>
 
-            <th>Temuan</th>
+                            <th>Temuan</th>
 
-            <th>Rekomendasi</th>
+                            <th>Rekomendasi</th>
 
-            <th>Progress</th>
+                            <th>Progress</th>
 
-            <th>Status</th>
+                            <th>Status</th>
 
-            <th style="width:10px">Aksi</th>
+                            <th style="width:10px">Aksi</th>
 
-        </tr>
-    </thead>
+                        </tr>
+                    </thead>
 
-    <tbody>
+                    <tbody>
 
-        @forelse($lhps as $l)
+                        @forelse($lhps as $l)
+                            @php
 
-            @php
+                                $totalTemuan = $l->temuans->count();
 
-                $totalTemuan = $l->temuans->count();
+                                $totalRekomendasi = $l->temuans->sum(function ($temuan) {
+                                    return $temuan->rekomendasis->count();
+                                });
 
-                $totalRekomendasi = $l->temuans->sum(function ($temuan) {
-                    return $temuan->rekomendasis->count();
-                });
+                                $totalTindakLanjut = $l->temuans->sum(function ($temuan) {
+                                    return $temuan->rekomendasis->sum(function ($rek) {
+                                        return $rek->tindakLanjut->count();
+                                    });
+                                });
 
-                $totalTindakLanjut = $l->temuans->sum(function ($temuan) {
-                    return $temuan->rekomendasis->sum(function ($rek) {
-                        return $rek->tindakLanjut->count();
-                    });
-                });
+                                $progress =
+                                    $totalRekomendasi > 0 ? round(($totalTindakLanjut / $totalRekomendasi) * 100) : 0;
 
-                $progress = $totalRekomendasi > 0
-                    ? round(($totalTindakLanjut / $totalRekomendasi) * 100)
-                    : 0;
+                            @endphp
 
-            @endphp
+                            <tr>
 
-            <tr>
-
-                {{-- No --}}
-                <td>
-                    {{ $loop->iteration }}
-                </td>
+                                {{-- No --}}
+                                <td>
+                                    {{ $loop->iteration }}
+                                </td>
 
 
-                {{-- Jenis Laporan --}}
-                <td>
+                                {{-- Jenis Laporan --}}
+                                <td>
 
-                    @switch($l->jenis_laporan)
+                                    @switch($l->jenis_laporan)
+                                        @case('LHP')
+                                            <span class="badge bg-primary">LHP</span>
+                                        @break
 
-                        @case('LHP')
-                            <span class="badge bg-primary">LHP</span>
-                        @break
+                                        @case('LHA')
+                                            <span class="badge bg-success">LHA</span>
+                                        @break
 
-                        @case('LHA')
-                            <span class="badge bg-success">LHA</span>
-                        @break
+                                        @case('LHE')
+                                            <span class="badge bg-warning text-dark">LHE</span>
+                                        @break
 
-                        @case('LHE')
-                            <span class="badge bg-warning text-dark">LHE</span>
-                        @break
+                                        @case('LHR')
+                                            <span class="badge bg-danger">LHR</span>
+                                        @break
 
-                        @case('LHR')
-                            <span class="badge bg-danger">LHR</span>
-                        @break
+                                        @default
+                                            <span class="badge bg-secondary">
+                                                {{ $l->jenis_laporan }}
+                                            </span>
+                                    @endswitch
 
-                        @default
-                            <span class="badge bg-secondary">
-                                {{ $l->jenis_laporan }}
-                            </span>
-
-                    @endswitch
-
-                </td>
+                                </td>
 
 
-                {{-- Nomor Laporan --}}
-                <td>
+                                {{-- Nomor Laporan --}}
+                                <td>
 
-                    <strong>
-                        {{ $l->nomor_lhp }}
-                    </strong>
+                                    <strong>
+                                        {{ $l->nomor_lhp }}
+                                    </strong>
 
-                    <br>
+                                    <br>
 
-                    <small class="text-muted">
-                        {{ \Carbon\Carbon::parse($l->tanggal_lhp)->format('d-m-Y') }}
-                    </small>
+                                    <small class="text-muted">
+                                        {{ \Carbon\Carbon::parse($l->tanggal_lhp)->format('d-m-Y') }}
+                                    </small>
 
 
-                    {{-- =====================================================
+                                    {{-- =====================================================
                         DATA TAMBAHAN UNTUK SEARCH DATATABLES
                         Tidak menambah kolom baru
                     ====================================================== --}}
-                    <span class="visually-hidden">
+                                    <span class="visually-hidden">
 
-                        {{-- Nama pejabat/PNS --}}
-                        @foreach ($l->pejabatAuditees as $item)
+                                        {{-- Nama pejabat/PNS --}}
+                                        @foreach ($l->pejabatAuditees as $item)
+                                            {{ $item->pejabatAuditee->nama ?? '' }}
 
-                            {{ $item->pejabatAuditee->nama ?? '' }}
-
-                            {{ $item->pejabatAuditee->jenis_jabatan ?? '' }}
-
-                        @endforeach
+                                            {{ $item->pejabatAuditee->jenis_jabatan ?? '' }}
+                                        @endforeach
 
 
-                        {{-- Nama perusahaan/pihak ketiga --}}
-                        @foreach ($l->pihakKetigas as $item)
+                                        {{-- Nama perusahaan/pihak ketiga --}}
+                                        @foreach ($l->pihakKetigas as $item)
+                                            {{ $item->nama_perusahaan ?? '' }}
+                                        @endforeach
 
-                            {{ $item->nama_perusahaan ?? '' }}
+                                    </span>
 
-                        @endforeach
-
-                    </span>
-
-                </td>
+                                </td>
 
 
-                {{-- Instansi Pemeriksa --}}
-                @if ($jenis == 'eksternal')
+                                {{-- Instansi Pemeriksa --}}
+                                @if ($jenis == 'eksternal')
+                                    <td>
 
-                    <td>
+                                        @switch($l->instansi_pemeriksa)
+                                            @case('Itprov')
+                                                <span class="badge bg-success">
+                                                    Inspektorat Provinsi
+                                                </span>
+                                            @break
 
-                        @switch($l->instansi_pemeriksa)
+                                            @case('BPK RI')
+                                                <span class="badge bg-danger">
+                                                    Badan Pemeriksa Keuangan Republik Indonesia
+                                                </span>
+                                            @break
 
-                            @case('Itprov')
-                                <span class="badge bg-success">
-                                    Inspektorat Provinsi
-                                </span>
-                            @break
+                                            @case('BPKP')
+                                                <span class="badge bg-dark">
+                                                    Badan Pengawasan Keuangan dan Pembangunan
+                                                </span>
+                                            @break
 
-                            @case('BPK RI')
-                                <span class="badge bg-danger">
-                                    Badan Pemeriksa Keuangan Republik Indonesia
-                                </span>
-                            @break
+                                            @default
+                                                <span class="badge bg-secondary">
+                                                    {{ $l->instansi_pemeriksa ?? '-' }}
+                                                </span>
+                                        @endswitch
 
-                            @case('BPKP')
-                                <span class="badge bg-dark">
-                                    Badan Pengawasan Keuangan dan Pembangunan
-                                </span>
-                            @break
-
-                            @default
-                                <span class="badge bg-secondary">
-                                    {{ $l->instansi_pemeriksa ?? '-' }}
-                                </span>
-
-                        @endswitch
-
-                    </td>
-
-                @endif
+                                    </td>
+                                @endif
 
 
-                {{-- Irban --}}
-                <td>
+                                {{-- Irban --}}
+                                <td>
 
-                    {{ $l->irban->nama_irban ?? '-' }}
+                                    {{ $l->irban->nama_irban ?? '-' }}
 
-                </td>
-
-
-                {{-- Auditee --}}
-                @if ($jenis == 'internal')
-
-                    <td>
-
-                        {{ $l->auditee->nama_dinas ?? '-' }}
-
-                    </td>
-
-                @endif
+                                </td>
 
 
-                {{-- Objek Pemeriksaan --}}
-                <td>
+                                {{-- Auditee --}}
+                                @if ($jenis == 'internal')
+                                    <td>
 
-                    @if ($l->objekPemeriksaans->count())
+                                        {{ $l->auditee->nama_dinas ?? '-' }}
 
-                        <ol class="mb-0 ps-3">
+                                    </td>
+                                @endif
 
-                            @foreach ($l->objekPemeriksaans as $objek)
 
-                                <li>
-                                    {{ $objek->nama_objek }}
-                                </li>
+                                {{-- Objek Pemeriksaan --}}
+                                <td>
 
+                                    @if ($l->objekPemeriksaans->count())
+                                        <ol class="mb-0 ps-3">
+
+                                            @foreach ($l->objekPemeriksaans as $objek)
+                                                <li>
+                                                    {{ $objek->nama_objek }}
+                                                </li>
+                                            @endforeach
+
+                                        </ol>
+                                    @else
+                                        -
+                                    @endif
+
+                                </td>
+
+
+                                {{-- Temuan --}}
+                                <td>
+
+                                    @if ($totalTemuan == 0)
+                                        @if ($l->status_proses == 'nihil')
+                                            <span class="badge bg-info">
+                                                Nihil
+                                            </span>
+                                        @else
+                                            <span class="badge bg-secondary">
+                                                Belum Ada Temuan
+                                            </span>
+                                        @endif
+                                    @else
+                                        <span class="badge bg-danger">
+                                            {{ $totalTemuan }} Temuan
+                                        </span>
+                                    @endif
+
+                                </td>
+
+
+                                {{-- Rekomendasi --}}
+                                <td>
+
+                                    <span class="badge bg-primary">
+
+                                        <i class="bi bi-list-check"></i>
+
+                                        {{ $totalRekomendasi }}
+
+                                    </span>
+
+                                </td>
+
+
+                                {{-- Progress --}}
+                                <td width="15%">
+
+                                    @if ($totalRekomendasi > 0)
+                                        <small>
+
+                                            {{ $l->totalSelesai }}
+
+                                            /
+
+                                            {{ $l->totalRekomendasi }}
+
+                                            Selesai
+
+                                        </small>
+
+                                        <div class="progress mb-2" style="height:8px">
+
+                                            <div class="progress-bar" style="width: {{ $l->progress }}%">
+                                            </div>
+
+                                        </div>
+                                    @else
+                                        <span class="text-muted">
+                                            Tidak ada rekomendasi
+                                        </span>
+                                    @endif
+
+                                </td>
+
+
+                                {{-- Status --}}
+                                <td>
+
+                                    @if ($l->status_proses == 'tt')
+                                        <span class="badge bg-info">
+                                            Tidak Dapat Ditindaklanjuti
+                                        </span>
+                                    @elseif($l->status_proses == 'belum_ditindaklanjuti')
+                                        <span class="badge bg-secondary">
+                                            Belum Ditindaklanjuti
+                                        </span>
+                                    @elseif($l->status_proses == 'dalam_proses')
+                                        <span class="badge bg-warning">
+                                            Dalam Proses
+                                        </span>
+                                    @elseif($l->status_proses == 'selesai')
+                                        <span class="badge bg-success">
+                                            Selesai
+                                        </span>
+                                    @else
+                                        <span class="badge bg-secondary">
+                                            -
+                                        </span>
+                                    @endif
+
+                                </td>
+
+
+                                {{-- Aksi --}}
+                                <td class="wrap-text">
+
+                                    <div class="d-flex gap-1">
+
+                                        <a href="{{ route('lhp.show', $l->id) }}" class="btn btn-primary btn-sm">
+
+                                            <i class="bi bi-eye"></i>
+                                            Detail
+
+                                        </a>
+
+
+                                        @auth
+
+                                            @if (auth()->user()->role == 'super_user')
+                                                <a href="{{ route('lhp.edit', $l->id) }}" class="btn btn-warning btn-sm">
+
+                                                    <i class="bi bi-pencil"></i>
+                                                    Edit
+
+                                                </a>
+
+
+                                                <form action="{{ route('lhp.destroy', $l->id) }}" method="POST">
+
+                                                    @csrf
+                                                    @method('DELETE')
+
+                                                    <button type="submit" class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('Hapus LHP?')">
+
+                                                        <i class="bi bi-trash"></i>
+                                                        Hapus
+
+                                                    </button>
+
+                                                </form>
+                                            @endif
+
+                                        @endauth
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            @empty
+                            @endforelse
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+
+                        <strong>Terjadi kesalahan:</strong>
+
+                        <ul class="mb-0 mt-2">
+
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
                             @endforeach
 
-                        </ol>
-
-                    @else
-
-                        -
-
-                    @endif
-
-                </td>
-
-
-                {{-- Temuan --}}
-                <td>
-
-                    @if ($totalTemuan == 0)
-
-                        @if ($l->status_proses == 'nihil')
-
-                            <span class="badge bg-info">
-                                Nihil
-                            </span>
-
-                        @else
-
-                            <span class="badge bg-secondary">
-                                Belum Ada Temuan
-                            </span>
-
-                        @endif
-
-                    @else
-
-                        <span class="badge bg-danger">
-                            {{ $totalTemuan }} Temuan
-                        </span>
-
-                    @endif
-
-                </td>
-
-
-                {{-- Rekomendasi --}}
-                <td>
-
-                    <span class="badge bg-primary">
-
-                        <i class="bi bi-list-check"></i>
-
-                        {{ $totalRekomendasi }}
-
-                    </span>
-
-                </td>
-
-
-                {{-- Progress --}}
-                <td width="15%">
-
-                    @if ($totalRekomendasi > 0)
-
-                        <small>
-
-                            {{ $l->totalSelesai }}
-
-                            /
-
-                            {{ $l->totalRekomendasi }}
-
-                            Selesai
-
-                        </small>
-
-                        <div class="progress mb-2" style="height:8px">
-
-                            <div class="progress-bar"
-                                style="width: {{ $l->progress }}%">
-                            </div>
-
-                        </div>
-
-                    @else
-
-                        <span class="text-muted">
-                            Tidak ada rekomendasi
-                        </span>
-
-                    @endif
-
-                </td>
-
-
-                {{-- Status --}}
-                <td>
-
-                    @if ($l->status_proses == 'tt')
-
-                        <span class="badge bg-info">
-                            Tidak Dapat Ditindaklanjuti
-                        </span>
-
-                    @elseif($l->status_proses == 'belum_ditindaklanjuti')
-
-                        <span class="badge bg-secondary">
-                            Belum Ditindaklanjuti
-                        </span>
-
-                    @elseif($l->status_proses == 'dalam_proses')
-
-                        <span class="badge bg-warning">
-                            Dalam Proses
-                        </span>
-
-                    @elseif($l->status_proses == 'selesai')
-
-                        <span class="badge bg-success">
-                            Selesai
-                        </span>
-
-                    @else
-
-                        <span class="badge bg-secondary">
-                            -
-                        </span>
-
-                    @endif
-
-                </td>
-
-
-                {{-- Aksi --}}
-                <td class="wrap-text">
-
-                    <div class="d-flex gap-1">
-
-                        <a href="{{ route('lhp.show', $l->id) }}"
-                            class="btn btn-primary btn-sm">
-
-                            <i class="bi bi-eye"></i>
-                            Detail
-
-                        </a>
-
-
-                        @auth
-
-                            @if (auth()->user()->role == 'super_user')
-
-                                <a href="{{ route('lhp.edit', $l->id) }}"
-                                    class="btn btn-warning btn-sm">
-
-                                    <i class="bi bi-pencil"></i>
-                                    Edit
-
-                                </a>
-
-
-                                <form action="{{ route('lhp.destroy', $l->id) }}"
-                                    method="POST">
-
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button type="submit"
-                                        class="btn btn-danger btn-sm"
-                                        onclick="return confirm('Hapus LHP?')">
-
-                                        <i class="bi bi-trash"></i>
-                                        Hapus
-
-                                    </button>
-
-                                </form>
-
-                            @endif
-
-                        @endauth
+                        </ul>
 
                     </div>
-
-                </td>
-
-            </tr>
-
-        @empty
-
-        @endforelse
-
-    </tbody>
-
-</table>
+                @endif
 
             </div>
 
-            @if ($errors->any())
-                <div class="alert alert-danger">
+            <style>
+                #dataTable {
+                    font-size: 12px;
+                }
 
-                    <strong>Terjadi kesalahan:</strong>
+                .table-responsive {
+                    overflow-x: auto;
+                }
 
-                    <ul class="mb-0 mt-2">
+                #dataTable th {
+                    font-size: 10px;
+                }
 
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
+                #dataTable td {
+                    vertical-align: middle;
+                }
 
-                    </ul>
+                #dataTable .btn {
+                    padding: .2rem .4rem;
+                    font-size: 10px;
+                }
 
-                </div>
-            @endif
+                #dataTable .badge {
+                    font-size: 10px;
+                }
+            </style>
 
-        </div>
-
-        <style>
-            #dataTable {
-                font-size: 12px;
-            }
-
-            .table-responsive {
-                overflow-x: auto;
-            }
-
-            #dataTable th {
-                font-size: 10px;
-            }
-
-            #dataTable td {
-                vertical-align: middle;
-            }
-
-            #dataTable .btn {
-                padding: .2rem .4rem;
-                font-size: 10px;
-            }
-
-            #dataTable .badge {
-                font-size: 10px;
-            }
-        </style>
-
-    @endsection
+        @endsection

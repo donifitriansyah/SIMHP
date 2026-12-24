@@ -110,14 +110,11 @@
                         <div class="col-md-6 mb-3">
 
 
-                            <label class="form-label">
-                                Nilai Kerugian
-                            </label>
-
-
+                            <label class="form-label">Nilai Kerugian</label>
                             <input type="text" name="nilai_kerugian" id="nilai_kerugian" class="form-control"
-                                value="{{ old('nilai_kerugian') }}"
-                                placeholder="Contoh: 50.000.000 / Kosongkan jika tidak ada kerugian">
+                                 value="{{ old('nilai_kerugian') }}"
+                                placeholder="Contoh: 50.000.000,00 / Kosongkan jika tidak ada kerugian">
+
 
 
                         </div>
@@ -229,22 +226,21 @@
         const pihakLains = @json($pihakLains);
         const input = document.getElementById('nilai_kerugian');
 
-        if (input) {
+        input.addEventListener('input', function() {
 
-            input.addEventListener('input', function() {
+            let value = this.value;
 
-                let value = this.value;
+            value = value.replace(/[^\d,]/g, '');
 
-                value = value.replace(/[^\d]/g, '');
+            const parts = value.split(',');
 
-                this.value = value.replace(
-                    /\B(?=(\d{3})+(?!\d))/g,
-                    '.'
-                );
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-            });
+            this.value = parts.join(',');
 
-        }
+        });
+
+       
 
 
 
@@ -386,21 +382,21 @@
 
     </div>
     `;
-  } else if (jenis === 'perangkat_desa') {
+            } else if (jenis === 'perangkat_desa') {
 
-                    let option = '<option value="">Pilih Perangkat Desa</option>';
+                let option = '<option value="">Pilih Perangkat Desa</option>';
 
-                    perangkatDesas.forEach(function(item) {
+                perangkatDesas.forEach(function(item) {
 
-                        option += `
+                    option += `
             <option value="${item.id}">
                 ${item.nama} - ${item.jabatan}
             </option>
         `;
 
-                    });
+                });
 
-                    html = `
+                html = `
 
     <div class="row mb-3 detail-row">
 
@@ -444,21 +440,21 @@
 
     </div>
     `;
-                } else if (jenis === 'pihak_lain') {
+            } else if (jenis === 'pihak_lain') {
 
-                    let option = '<option value="">Pilih Pihak Lain</option>';
+                let option = '<option value="">Pilih Pihak Lain</option>';
 
-                    pihakLains.forEach(function(item) {
+                pihakLains.forEach(function(item) {
 
-                        option += `
+                    option += `
             <option value="${item.id}">
                 ${item.nama}
             </option>
         `;
 
-                    });
+                });
 
-                    html = `
+                html = `
 
     <div class="row mb-3 detail-row">
 

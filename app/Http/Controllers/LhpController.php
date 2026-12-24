@@ -641,7 +641,7 @@ class LhpController extends Controller
 
             'dokumen.*' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png|max:5120',
 
-            'jenis_laporan' => 'required|in:LHP,LHA,LHE,LHR',
+            'jenis_laporan' => 'required|in:LHP,LHA,LHE,LHR,LHM,LHT,LHK',
 
         ]);
 
@@ -1043,7 +1043,7 @@ class LhpController extends Controller
             'dokumen.*'
             => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png|max:5120',
 
-            'jenis_laporan' => 'required|in:LHP,LHA,LHE,LHR',
+            'jenis_laporan' => 'required|in:LHP,LHA,LHE,LHR,LHM,LHT,LHK',
 
         ]);
 
@@ -1090,10 +1090,8 @@ class LhpController extends Controller
                 )
                 : null,
 
-
             'jenis_pemeriksaan'
-            => $request->jenis_pemeriksaan,
-
+                => $request->jenis_pemeriksaan,
             'jenis_laporan' => $request->jenis_laporan,
 
         ]);

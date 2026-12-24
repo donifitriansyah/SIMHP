@@ -32,6 +32,18 @@
                         LHR
                     </option>
 
+                    <option value="LHM" {{ request('jenis_laporan') == 'LHM' ? 'selected' : '' }}>
+                        LHM
+                    </option>
+
+                    <option value="LHT" {{ request('jenis_laporan') == 'LHT' ? 'selected' : '' }}>
+                        LHT
+                    </option>
+
+                    <option value="LHK" {{ request('jenis_laporan') == 'LHK' ? 'selected' : '' }}>
+                        LHK
+                    </option>
+
                 </select>
 
             </div>
@@ -164,28 +176,28 @@
                                         {{ $item['persen_belum'] }} %
                                     </td>
                                     {{-- Kerugian --}}
-                                    <td> Rp {{ number_format($item['kerugian'], 0, ',', '.') }}
+                                    <td> Rp {{ number_format($item['kerugian'], 2, ',', '.') }}
                                     </td>
-                                    <td> Rp {{ number_format($item['disetor'], 0, ',', '.') }}
+                                    <td> Rp {{ number_format($item['disetor'], 2, ',', '.') }}
                                     </td>
                                     <td>
                                         {{ $item['persen_kerugian'] }} %
                                     </td>
-                                    <td> Rp {{ number_format($item['sisa_kerugian'], 0, ',', '.') }}
+                                    <td> Rp {{ number_format($item['sisa_kerugian'], 2, ',', '.') }}
                                     </td>
                                     <td>
                                         {{ $item['kerugian'] > 0 ? round(($item['sisa_kerugian'] / $item['kerugian']) * 100, 2) : 0 }}
                                         %
                                     </td>
                                     {{-- Pajak --}}
-                                    <td> Rp {{ number_format($item['pajak'], 0, ',', '.') }}
+                                    <td> Rp {{ number_format($item['pajak'], 2, ',', '.') }}
                                     </td>
-                                    <td> Rp {{ number_format($item['pajak_disetor'], 0, ',', '.') }}
+                                    <td> Rp {{ number_format($item['pajak_disetor'], 2, ',', '.') }}
                                     </td>
                                     <td>
                                         {{ $item['persen_pajak'] }} %
                                     </td>
-                                    <td> Rp {{ number_format($item['sisa_pajak'], 0, ',', '.') }}
+                                    <td> Rp {{ number_format($item['sisa_pajak'], 2, ',', '.') }}
                                     </td>
                                     <td>
                                         {{ $item['pajak'] > 0 ? round(($item['sisa_pajak'] / $item['pajak']) * 100, 2) : 0 }}
@@ -227,29 +239,29 @@
                                     {{ $total['rekomendasi'] > 0 ? round(($total['belum'] / $total['rekomendasi']) * 100, 2) : 0 }}
                                     %
                                 </td>
-                                <td> Rp {{ number_format($total['kerugian'], 0, ',', '.') }}
+                                <td> Rp {{ number_format($total['kerugian'], 2, ',', '.') }}
                                 </td>
-                                <td> Rp {{ number_format($total['disetor'], 0, ',', '.') }}
+                                <td> Rp {{ number_format($total['disetor'], 2, ',', '.') }}
                                 </td>
                                 <td>
                                     {{ $total['kerugian'] > 0 ? round(($total['disetor'] / $total['kerugian']) * 100, 2) : 0 }}
                                     %
                                 </td>
-                                <td> Rp {{ number_format($total['sisa_kerugian'], 0, ',', '.') }}
+                                <td> Rp {{ number_format($total['sisa_kerugian'], 2, ',', '.') }}
                                 </td>
                                 <td>
                                     {{ $total['kerugian'] > 0 ? round(($total['sisa_kerugian'] / $total['kerugian']) * 100, 2) : 0 }}
                                     %
                                 </td>
-                                <td> Rp {{ number_format($total['pajak'], 0, ',', '.') }}
+                                <td> Rp {{ number_format($total['pajak'], 2, ',', '.') }}
                                 </td>
-                                <td> Rp {{ number_format($total['pajak_disetor'], 0, ',', '.') }}
+                                <td> Rp {{ number_format($total['pajak_disetor'], 2, ',', '.') }}
                                 </td>
                                 <td>
                                     {{ $total['pajak'] > 0 ? round(($total['pajak_disetor'] / $total['pajak']) * 100, 2) : 0 }}
                                     %
                                 </td>
-                                <td> Rp {{ number_format($total['sisa_pajak'], 0, ',', '.') }}
+                                <td> Rp {{ number_format($total['sisa_pajak'], 2, ',', '.') }}
                                 </td>
                                 <td>
                                     {{ $total['pajak'] > 0 ? round(($total['sisa_pajak'] / $total['pajak']) * 100, 2) : 0 }}

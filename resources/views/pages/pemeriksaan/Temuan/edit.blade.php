@@ -311,7 +311,7 @@
 
                                                     <input type="text" name="detail_finansial[nilai][]"
                                                         class="form-control"
-                                                        value="{{ number_format($detail->nilai_temuan, 0, ',', '.') }}">
+                                                        value="{{ number_format($detail->nilai_temuan, 2, ',', '.') }}">
 
                                                 </div>
 
@@ -387,51 +387,44 @@
         const pihakKetigas = @json($pihakKetigas);
         const perangkatDesas = @json($perangkatDesas);
         const pihakLains = @json($pihakLains);
+
         const input = document.getElementById('nilai_kerugian');
 
-        if (input) {
+        input.addEventListener('input', function() {
 
-            input.addEventListener('input', function() {
+            let value = this.value;
 
-                let value = this.value;
+            value = value.replace(/[^\d,]/g, '');
 
-                value = value.replace(/[^\d]/g, '');
+            const parts = value.split(',');
 
-                this.value = value.replace(
-                    /\B(?=(\d{3})+(?!\d))/g,
-                    '.'
-                );
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-            });
+            this.value = parts.join(',');
 
-        }
+        });
 
 
 
-        document.addEventListener(
-            'input',
-            function(e) {
+        document.addEventListener('input', function(e) {
 
-                if (
-                    e.target.matches(
-                        'input[name="detail_finansial[nilai][]"]'
-                    )
-                ) {
+            if (e.target.matches('input[name="detail_finansial[nilai][]"]')) {
 
-                    let value = e.target.value;
+                let value = e.target.value.replace(/[^\d,]/g, '');
 
-                    value = value.replace(/[^\d]/g, '');
+                const parts = value.split(',');
 
-                    e.target.value =
-                        value.replace(
-                            /\B(?=(\d{3})+(?!\d))/g,
-                            '.'
-                        );
+                parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
+                if (parts.length > 1) {
+                    parts[1] = parts[1].slice(0, 2);
                 }
 
+                e.target.value = parts.slice(0, 2).join(',');
+
             }
-        );
+
+        });
 
         let jenisFinansial = document.getElementById('jenis_finansial');
 
@@ -453,9 +446,9 @@
         });
         tombolTambah.addEventListener('click', function() {
 
-    tambahBaris();
+            tambahBaris();
 
-});
+        });
         jenisFinansial.addEventListener('change', function() {
 
             detailBox.style.display = this.value ?

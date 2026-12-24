@@ -70,15 +70,16 @@
 
                         <div class="col-md-12 mb-3">
 
-
                             <label class="form-label">
                                 Uraian Rekomendasi
                             </label>
 
+                            <div id="editor_rekomendasi" style="height: 200px;">
+                                {!! old('uraian_rekomendasi') !!}
+                            </div>
 
-                            <textarea name="uraian_rekomendasi" class="form-control" rows="5" placeholder="Masukkan uraian rekomendasi"
-                                required>{{ old('uraian_rekomendasi') }}</textarea>
-
+                            <input type="hidden" name="uraian_rekomendasi" id="uraian_rekomendasi"
+                                value="{{ old('uraian_rekomendasi') }}">
 
                             @error('uraian_rekomendasi')
                                 <div class="text-danger small">
@@ -86,8 +87,39 @@
                                 </div>
                             @enderror
 
-
                         </div>
+
+                        <link href="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css" rel="stylesheet">
+
+                        <script src="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.js"></script>
+
+                        <script>
+                            const quill = new Quill('#editor_rekomendasi', {
+                                theme: 'snow',
+                                placeholder: 'Masukkan uraian rekomendasi...',
+                                modules: {
+                                    toolbar: [
+                                        ['bold', 'italic', 'underline'],
+                                        
+                                    ]
+                                }
+                            });
+
+                            // Isi editor dari old input
+                            const oldValue = document.getElementById('uraian_rekomendasi').value;
+
+                            if (oldValue) {
+                                quill.clipboard.dangerouslyPasteHTML(oldValue);
+                            }
+
+                            // Simpan isi editor ke hidden input saat form dikirim
+                            const form = document.getElementById('uraian_rekomendasi').closest('form');
+
+                            form.addEventListener('submit', function() {
+                                document.getElementById('uraian_rekomendasi').value =
+                                    quill.root.innerHTML;
+                            });
+                        </script>
 
 
                         {{-- Nilai Finansial --}}

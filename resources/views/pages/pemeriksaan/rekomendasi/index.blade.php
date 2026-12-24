@@ -165,14 +165,14 @@
                                     <td class="text-end">
 
                                         Rp
-                                        {{ number_format($rekomendasi->nilai_finansial ?? 0, 0, ',', '.') }}
+                                        {{ number_format($rekomendasi->nilai_finansial ?? 0, 2, ',', '.') }}
 
                                     </td>
 
                                     <td class="text-end">
 
                                         Rp
-                                        {{ number_format($rekomendasi->nilai_pajak ?? 0, 0, ',', '.') }}
+                                        {{ number_format($rekomendasi->nilai_pajak ?? 0, 2, ',', '.') }}
 
                                     </td>
 
