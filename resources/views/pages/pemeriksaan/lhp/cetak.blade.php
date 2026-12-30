@@ -28,56 +28,56 @@
         }
 
         /* Pengaturan tabel saat dicetak */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    page-break-inside: auto;
-    break-inside: auto;
-}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            page-break-inside: auto;
+            break-inside: auto;
+        }
 
-/* Header tabel diulang pada halaman berikutnya */
-thead {
-    display: table-header-group;
-}
+        /* Header tabel diulang pada halaman berikutnya */
+        thead {
+            display: table-header-group;
+        }
 
-tfoot {
-    display: table-footer-group;
-}
+        tfoot {
+            display: table-footer-group;
+        }
 
-tbody {
-    page-break-inside: auto;
-    break-inside: auto;
-}
+        tbody {
+            page-break-inside: auto;
+            break-inside: auto;
+        }
 
-/* Izinkan tabel berlanjut ke halaman berikutnya */
-tr {
-    page-break-inside: auto;
-    break-inside: auto;
-}
+        /* Izinkan tabel berlanjut ke halaman berikutnya */
+        tr {
+            page-break-inside: auto;
+            break-inside: auto;
+        }
 
-/* Pengaturan isi tabel */
-table th,
-table td {
-    border: 1px solid #000;
-    padding: 5px;
-    vertical-align: top;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    line-height: 1.3;
-}
+        /* Pengaturan isi tabel */
+        table th,
+        table td {
+            border: 1px solid #000;
+            padding: 5px;
+            vertical-align: top;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            line-height: 1.3;
+        }
 
-/* Teks isi tabel rata kanan-kiri */
-tbody td {
-    text-align: justify;
-}
+        /* Teks isi tabel rata kanan-kiri */
+        tbody td {
+            text-align: justify;
+        }
 
-/* Kolom temuan dan rekomendasi */
-.nowrap {
-    text-align: justify !important;
-    vertical-align: top;
-    white-space: normal;
-}
+        /* Kolom temuan dan rekomendasi */
+        .nowrap {
+            text-align: justify !important;
+            vertical-align: top;
+            white-space: normal;
+        }
 
 
         .text-wrap {
@@ -118,6 +118,25 @@ tbody td {
         /* Mengatur jarak antarbaris */
         td {
             line-height: 1.3;
+        }
+
+        /* Menghilangkan seluruh garis pada tabel informasi LHP */
+        table.table-info {
+            border: none !important;
+            border-collapse: collapse;
+        }
+
+        table.table-info tr,
+        table.table-info td,
+        table.table-info th {
+            border: none !important;
+        }
+
+        /* Mengatur tampilan informasi LHP */
+        table.table-info td {
+            padding: 2px;
+            text-align: left !important;
+            vertical-align: top;
         }
     </style>
 
