@@ -138,6 +138,19 @@
             text-align: left !important;
             vertical-align: top;
         }
+
+        /* Tanda tangan tidak boleh terpotong antarhalaman */
+        .signature-block {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+        .signature-block tr,
+        .signature-block td,
+        .signature-block div {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
     </style>
 
 </head>
@@ -486,7 +499,7 @@
     <br><br><br>
     <br><br><br>
 
-    <table style="width:100%; border:none;">
+    <table class="signature-block" style="width:100%; border:none;">
         <tr>
             <td style="border:none;">
 
