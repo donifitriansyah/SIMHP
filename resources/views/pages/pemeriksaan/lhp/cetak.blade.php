@@ -27,45 +27,57 @@
             font-size: 14px;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-        }
+        /* Pengaturan tabel saat dicetak */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    page-break-inside: auto;
+    break-inside: auto;
+}
 
+/* Header tabel diulang pada halaman berikutnya */
+thead {
+    display: table-header-group;
+}
 
-        table th,
-        table td {
-            border: 1px solid #000;
-            padding: 5px;
-            vertical-align: top;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-            line-height: 1.4;
-        }
+tfoot {
+    display: table-footer-group;
+}
 
+tbody {
+    page-break-inside: auto;
+    break-inside: auto;
+}
 
-        .table-info {
-            table-layout: auto;
-        }
+/* Izinkan tabel berlanjut ke halaman berikutnya */
+tr {
+    page-break-inside: auto;
+    break-inside: auto;
+}
 
+/* Pengaturan isi tabel */
+table th,
+table td {
+    border: 1px solid #000;
+    padding: 5px;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+}
 
-        .table-info td {
-            border: none;
-            padding: 2px;
-        }
+/* Teks isi tabel rata kanan-kiri */
+tbody td {
+    text-align: justify;
+}
 
-
-        thead th {
-            background: #f2f2f2;
-            text-align: center;
-            vertical-align: middle;
-        }
-
-
-        tbody td {
-            text-align: justify;
-        }
+/* Kolom temuan dan rekomendasi */
+.nowrap {
+    text-align: justify !important;
+    vertical-align: top;
+    white-space: normal;
+}
 
 
         .text-wrap {
@@ -73,9 +85,7 @@
         }
 
 
-        tr {
-            page-break-inside: avoid;
-        }
+
 
         /* Semua isi kolom tabel dimulai dari atas */
         table td {
@@ -88,6 +98,7 @@
             margin-bottom: 4px !important;
             padding: 0;
             line-height: 1.3;
+            text-align: justify !important;
         }
 
         /* Tanggal rekomendasi dan temuan */
@@ -262,12 +273,10 @@
 
 
                                     @if (!empty($temuan->administrasi))
-
                                         {{ $temuan->administrasi }}
                                     @endif
 
                                     @if (!empty($temuan->uraian_temuan))
-                                        
                                         {{ $temuan->uraian_temuan }}
                                     @endif
 
