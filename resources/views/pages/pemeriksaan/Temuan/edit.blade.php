@@ -1,6 +1,30 @@
 @extends('layouts.backend')
 
 @section('content')
+<link href="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css" rel="stylesheet">
+
+<style>
+    #editor_temuan {
+        width: 100%;
+        background: white;
+        margin-bottom: 15px;
+    }
+
+    #editor_temuan .ql-editor {
+        min-height: 150px;
+        box-sizing: border-box;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    #editor_temuan .ql-editor p {
+        margin-bottom: 8px;
+    }
+
+    #editor_temuan .ql-container {
+        height: auto;
+    }
+</style>
     <div class="container-fluid py-4">
 
 
@@ -97,18 +121,27 @@
 
                         {{-- Uraian Temuan --}}
 
-                        <div class="col-md-12 mb-3">
+                        {{-- Uraian Penyebab --}}
+<div class="col-md-12 mb-3">
 
+    <label class="form-label">
+        Uraian Penyebab
+    </label>
 
-                            <label class="form-label">
-                                Uraian Temuan
-                            </label>
+    <div id="editor_temuan"></div>
 
+    <input type="hidden"
+        name="uraian_temuan"
+        id="uraian_temuan"
+        value="{{ old('uraian_temuan', $temuan->uraian_temuan) }}">
 
-                            <textarea name="uraian_temuan" class="form-control" rows="4" required>{{ old('uraian_temuan', $temuan->uraian_temuan) }}</textarea>
+    @error('uraian_temuan')
+        <div class="text-danger small mt-1">
+            {{ $message }}
+        </div>
+    @enderror
 
-
-                        </div>
+</div>
 
                         {{-- Administrasi --}}
 
@@ -378,7 +411,53 @@
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.js"></script>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const editorElement = document.getElementById('editor_temuan');
+    const inputTemuan = document.getElementById('uraian_temuan');
+
+    if (!editorElement || !inputTemuan || typeof Quill === 'undefined') {
+        console.error('Quill belum tersedia atau elemen editor tidak ditemukan.');
+        return;
+    }
+
+    const quillTemuan = new Quill('#editor_temuan', {
+        theme: 'snow',
+        placeholder: 'Masukkan uraian penyebab...',
+        modules: {
+            toolbar: [
+                ['bold', 'italic', 'underline'],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                [{ indent: '-1' }, { indent: '+1' }],
+                ['clean']
+            ]
+        }
+    });
+
+    // Memuat uraian lama dari database atau old input
+    const nilaiLama = inputTemuan.value;
+
+    if (nilaiLama && nilaiLama.trim() !== '') {
+        quillTemuan.clipboard.dangerouslyPasteHTML(nilaiLama);
+    }
+
+    // Sinkronisasi setiap perubahan editor
+    quillTemuan.on('text-change', function () {
+        inputTemuan.value = quillTemuan.root.innerHTML;
+    });
+
+    // Sinkronisasi ketika form disubmit
+    const form = editorElement.closest('form');
+
+    form.addEventListener('submit', function () {
+        inputTemuan.value = quillTemuan.root.innerHTML;
+    });
+
+});
+</script>
 
 
 

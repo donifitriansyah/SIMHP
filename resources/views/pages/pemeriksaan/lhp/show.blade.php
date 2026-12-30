@@ -476,8 +476,7 @@
 
                                         <small class="text-muted">
 
-                                            {{ Str::limit($temuan->uraian_temuan, 100) }}
-
+                                            {!! Str::limit(strip_tags($temuan->uraian_temuan), 100) !!}
                                         </small>
 
                                     </div>
@@ -509,7 +508,7 @@
 
                                                     <label class="text-muted"> Uraian Penyebab </label>
 
-                                                    <p> {{ $temuan->uraian_temuan }} </p>
+                                                    <p> {!! $temuan->uraian_temuan !!} </p>
 
                                                 </div>
 

@@ -359,7 +359,7 @@
 
 
                             <p>
-                                {{ $temuan->uraian_temuan }}
+                                {!! $temuan->uraian_temuan !!}
                             </p>
 
 

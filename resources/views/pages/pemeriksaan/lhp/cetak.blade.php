@@ -309,7 +309,7 @@
                                     @endif
 
                                     @if (!empty($temuan->uraian_temuan))
-                                        {{ $temuan->uraian_temuan }}
+                                        {!! $temuan->uraian_temuan !!}
                                     @endif
 
 

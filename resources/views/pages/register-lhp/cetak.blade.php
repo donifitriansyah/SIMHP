@@ -184,7 +184,7 @@
                     <td>
 
                         @foreach ($lhp->temuans as $temuan)
-                            - {{ $temuan->uraian_temuan }} <br>
+                            - {!! $temuan->uraian_temuan !!} <br>
                         @endforeach
 
 

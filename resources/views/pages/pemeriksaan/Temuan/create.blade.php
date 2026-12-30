@@ -1,6 +1,37 @@
 @extends('layouts.backend')
 
 @section('content')
+    <link href="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css" rel="stylesheet">
+
+    <style>
+        #editor_temuan {
+            width: 100%;
+            height: auto;
+            min-height: 150px;
+            background: white;
+        }
+
+        #editor_temuan .ql-editor {
+            min-height: 150px;
+            box-sizing: border-box;
+            line-height: 1.6;
+            font-size: 14px;
+            overflow-y: auto;
+        }
+
+        #editor_temuan .ql-container {
+            height: auto;
+        }
+
+        #editor_temuan .ql-editor p {
+            margin-bottom: 8px;
+        }
+
+        /* Memberikan jarak dengan form berikutnya */
+        #editor_temuan+input {
+            margin-bottom: 15px;
+        }
+    </style>
     <div class="container-fluid py-4">
 
 
@@ -78,16 +109,14 @@
                         {{-- Uraian Temuan --}}
 
                         <div class="col-md-12 mb-3">
+                            <label class="form-label">Uraian Penyebab</label>
 
+                            <div id="editor_temuan" style="min-height: 150px;">
+                                {!! old('uraian_temuan') !!}
+                            </div>
 
-                            <label class="form-label">
-                                Uraian Penyebab
-                            </label>
-
-
-                            <textarea name="uraian_temuan" class="form-control" rows="4" placeholder="Masukkan narasi temuan" required>{{ old('uraian_temuan') }}</textarea>
-
-
+                            <input type="hidden" name="uraian_temuan" id="uraian_temuan"
+                                value="{{ old('uraian_temuan') }}">
                         </div>
 
                         {{-- Administrasi --}}
@@ -219,11 +248,57 @@
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.js"></script>
+
+    <script>
+        const quillTemuan = new Quill('#editor_temuan', {
+            theme: 'snow',
+            placeholder: 'Masukkan uraian penyebab...',
+            modules: {
+                toolbar: [
+                    ['bold', 'italic', 'underline'],
+                    [{
+                        list: 'ordered'
+                    }, {
+                        list: 'bullet'
+                    }],
+                    [{
+                        indent: '-1'
+                    }, {
+                        indent: '+1'
+                    }],
+                    ['clean']
+                ]
+            }
+        });
+
+        // Ambil nilai lama jika validasi sebelumnya gagal
+        const nilaiLama = document.getElementById('uraian_temuan').value;
+
+        if (nilaiLama) {
+            quillTemuan.root.innerHTML = nilaiLama;
+        }
+
+        // Sinkronisasi setiap kali editor berubah
+        quillTemuan.on('text-change', function() {
+            document.getElementById('uraian_temuan').value =
+                quillTemuan.root.innerHTML;
+        });
+
+        // Pastikan nilai tersimpan sebelum form dikirim
+        const formTemuan = document.getElementById('formTemuan');
+
+        formTemuan.addEventListener('submit', function() {
+            document.getElementById('uraian_temuan').value =
+                quillTemuan.root.innerHTML;
+        });
+    </script>
     <script>
         const pegawais = @json($pegawais);
         const perangkatDesas = @json($perangkatDesas);
         const pihakKetigas = @json($pihakKetigas);
         const pihakLains = @json($pihakLains);
+
 
 
         /*
