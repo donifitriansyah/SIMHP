@@ -239,27 +239,28 @@
             // Izinkan angka dan koma
             value = value.replace(/[^\d,]/g, '');
 
-            // Pisahkan angka utama dan desimal
-            const parts = value.split(',');
+            // Ambil posisi koma pertama
+            const posisiKoma = value.indexOf(',');
 
-            let angka = parts[0];
+            let angka;
+            let desimal = '';
+
+            if (posisiKoma !== -1) {
+                angka = value.substring(0, posisiKoma);
+                desimal = value.substring(posisiKoma + 1)
+                    .replace(/,/g, '')
+                    .slice(0, 2);
+            } else {
+                angka = value;
+            }
 
             // Format ribuan
             angka = angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-            // Maksimal dua angka desimal
-            if (parts.length > 1) {
-
-                let desimal = parts.slice(1).join('').slice(0, 2);
-
-                input.value = angka + ',' + desimal;
-
-            } else {
-
-                input.value = angka;
-
-            }
-
+            // Gabungkan kembali
+            input.value = posisiKoma !== -1 ?
+                angka + ',' + desimal :
+                angka;
         }
 
 
