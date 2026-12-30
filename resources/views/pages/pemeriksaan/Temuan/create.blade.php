@@ -112,7 +112,7 @@
 
                             <label class="form-label">Nilai Kerugian</label>
                             <input type="text" name="nilai_kerugian" id="nilai_kerugian" class="form-control"
-                                 value="{{ old('nilai_kerugian') }}"
+                                value="{{ old('nilai_kerugian') }}"
                                 placeholder="Contoh: 50.000.000,00 / Kosongkan jika tidak ada kerugian">
 
 
@@ -224,63 +224,75 @@
         const perangkatDesas = @json($perangkatDesas);
         const pihakKetigas = @json($pihakKetigas);
         const pihakLains = @json($pihakLains);
-        const input = document.getElementById('nilai_kerugian');
 
-        input.addEventListener('input', function() {
 
-            let value = this.value;
+        /*
+        |--------------------------------------------------------------------------
+        | FORMAT ANGKA INDONESIA
+        |--------------------------------------------------------------------------
+        */
 
+        function formatAngka(input) {
+
+            let value = input.value;
+
+            // Izinkan angka dan koma
             value = value.replace(/[^\d,]/g, '');
 
+            // Pisahkan angka utama dan desimal
             const parts = value.split(',');
 
-            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            let angka = parts[0];
 
-            this.value = parts.join(',');
+            // Format ribuan
+            angka = angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-        });
+            // Maksimal dua angka desimal
+            if (parts.length > 1) {
 
-       
+                let desimal = parts.slice(1).join('').slice(0, 2);
 
+                input.value = angka + ',' + desimal;
 
+            } else {
 
-        document.addEventListener(
-            'input',
-            function(e) {
-
-                if (
-                    e.target.matches(
-                        'input[name="detail_finansial[nilai][]"]'
-                    )
-                ) {
-
-                    let value = e.target.value;
-
-                    value = value.replace(/[^\d]/g, '');
-
-                    e.target.value =
-                        value.replace(
-                            /\B(?=(\d{3})+(?!\d))/g,
-                            '.'
-                        );
-
-                }
+                input.value = angka;
 
             }
-        );
 
-        let jenisFinansial = document.getElementById('jenis_finansial');
+        }
 
-        let detailBox = document.getElementById('detail_finansial');
 
-        let listDetail = document.getElementById('list_detail');
+        /*
+        |--------------------------------------------------------------------------
+        | NILAI KERUGIAN
+        |--------------------------------------------------------------------------
+        */
 
-        let tombolTambah = document.getElementById('tambah_detail');
+        const inputKerugian = document.getElementById('nilai_kerugian');
 
+        if (inputKerugian) {
+
+            inputKerugian.addEventListener('input', function() {
+                formatAngka(this);
+            });
+
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | PILIH JENIS DETAIL FINANSIAL
+        |--------------------------------------------------------------------------
+        */
+
+        const jenisFinansial = document.getElementById('jenis_finansial');
+        const detailBox = document.getElementById('detail_finansial');
+        const listDetail = document.getElementById('list_detail');
+        const tombolTambah = document.getElementById('tambah_detail');
 
 
         jenisFinansial.addEventListener('change', function() {
-
 
             if (this.value) {
 
@@ -298,11 +310,14 @@
 
             }
 
-
         });
 
 
-
+        /*
+        |--------------------------------------------------------------------------
+        | TAMBAH DETAIL FINANSIAL
+        |--------------------------------------------------------------------------
+        */
 
         tombolTambah.addEventListener('click', function() {
 
@@ -311,19 +326,13 @@
         });
 
 
-
-
-
         function tambahBaris() {
-
 
             let jenis = jenisFinansial.value;
 
-
             let html = '';
 
-
-
+            // PNS
             if (jenis === 'pns') {
 
                 let optionPegawai = '<option value="">Pilih Pegawai</option>';
@@ -331,266 +340,247 @@
                 pegawais.forEach(function(item) {
 
                     optionPegawai += `
-            <option value="${item.id}">
-                ${item.nama} - ${item.skpd ? item.skpd.nama_skpd : '-'}
-            </option>
-        `;
+                <option value="${item.id}">
+                    ${item.nama} - ${item.skpd ? item.skpd.nama_skpd : '-'}
+                </option>
+            `;
 
                 });
 
                 html = `
-    <div class="row mb-3 detail-row">
+            <div class="row mb-3 detail-row">
 
-        <div class="col-md-7">
+                <div class="col-md-7">
+                    <label>Pegawai</label>
 
-            <label>Pegawai</label>
+                    <select
+                        name="detail_finansial[pegawai_id][]"
+                        class="form-select"
+                        required>
 
-            <select
-                name="detail_finansial[pegawai_id][]"
-                class="form-select"
-                required>
+                        ${optionPegawai}
 
-                ${optionPegawai}
+                    </select>
+                </div>
 
-            </select>
+                <div class="col-md-4">
+                    <label>Nilai Temuan</label>
 
-        </div>
+                    <input
+                        type="text"
+                        name="detail_finansial[nilai][]"
+                        class="form-control"
+                        inputmode="decimal"
+                        placeholder="Contoh: 2.000.000,22">
+                </div>
 
-        <div class="col-md-4">
+                <div class="col-md-1 d-flex align-items-end">
+                    <button type="button" class="btn btn-danger hapus-detail">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
 
-            <label>Nilai Temuan</label>
+            </div>
+        `;
 
-            <input
-                type="text"
-                name="detail_finansial[nilai][]"
-                class="form-control"
-                placeholder="Nilai">
+            }
 
-        </div>
-
-        <div class="col-md-1 d-flex align-items-end">
-
-            <button
-                type="button"
-                class="btn btn-danger hapus-detail">
-
-                <i class="bi bi-trash"></i>
-
-            </button>
-
-        </div>
-
-    </div>
-    `;
-            } else if (jenis === 'perangkat_desa') {
+            // PERANGKAT DESA
+            else if (jenis === 'perangkat_desa') {
 
                 let option = '<option value="">Pilih Perangkat Desa</option>';
 
                 perangkatDesas.forEach(function(item) {
 
                     option += `
-            <option value="${item.id}">
-                ${item.nama} - ${item.jabatan}
-            </option>
-        `;
+                <option value="${item.id}">
+                    ${item.nama} - ${item.jabatan}
+                </option>
+            `;
 
                 });
 
                 html = `
+            <div class="row mb-3 detail-row">
 
-    <div class="row mb-3 detail-row">
+                <div class="col-md-7">
+                    <label>Perangkat Desa</label>
 
-        <div class="col-md-7">
+                    <select
+                        name="detail_finansial[perangkat_desa_id][]"
+                        class="form-select"
+                        required>
 
-            <label>Perangkat Desa</label>
+                        ${option}
 
-            <select
-                name="detail_finansial[perangkat_desa_id][]"
-                class="form-select"
-                required>
+                    </select>
+                </div>
 
-                ${option}
+                <div class="col-md-4">
+                    <label>Nilai Temuan</label>
 
-            </select>
+                    <input
+                        type="text"
+                        name="detail_finansial[nilai][]"
+                        class="form-control"
+                        inputmode="decimal"
+                        placeholder="Contoh: 2.000.000,22">
+                </div>
 
-        </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button type="button" class="btn btn-danger hapus-detail">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
 
-        <div class="col-md-4">
+            </div>
+        `;
 
-            <label>Nilai Temuan</label>
+            }
 
-            <input
-                type="text"
-                name="detail_finansial[nilai][]"
-                class="form-control">
-
-        </div>
-
-        <div class="col-md-1 d-flex align-items-end">
-
-            <button
-                type="button"
-                class="btn btn-danger hapus-detail">
-
-                <i class="bi bi-trash"></i>
-
-            </button>
-
-        </div>
-
-    </div>
-    `;
-            } else if (jenis === 'pihak_lain') {
+            // PIHAK LAIN
+            else if (jenis === 'pihak_lain') {
 
                 let option = '<option value="">Pilih Pihak Lain</option>';
 
                 pihakLains.forEach(function(item) {
 
                     option += `
-            <option value="${item.id}">
-                ${item.nama}
-            </option>
-        `;
+                <option value="${item.id}">
+                    ${item.nama}
+                </option>
+            `;
 
                 });
 
                 html = `
+            <div class="row mb-3 detail-row">
 
-    <div class="row mb-3 detail-row">
+                <div class="col-md-7">
+                    <label>Pihak Lain</label>
 
-        <div class="col-md-7">
+                    <select
+                        name="detail_finansial[pihak_lain_id][]"
+                        class="form-select"
+                        required>
 
-            <label>Pihak Lain</label>
+                        ${option}
 
-            <select
-                name="detail_finansial[pihak_lain_id][]"
-                class="form-select"
-                required>
+                    </select>
+                </div>
 
-                ${option}
+                <div class="col-md-4">
+                    <label>Nilai Temuan</label>
 
-            </select>
+                    <input
+                        type="text"
+                        name="detail_finansial[nilai][]"
+                        class="form-control"
+                        inputmode="decimal"
+                        placeholder="Contoh: 2.000.000,22">
+                </div>
 
-        </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button type="button" class="btn btn-danger hapus-detail">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
 
-        <div class="col-md-4">
+            </div>
+        `;
 
-            <label>Nilai Temuan</label>
+            }
 
-            <input
-                type="text"
-                name="detail_finansial[nilai][]"
-                class="form-control">
-
-        </div>
-
-        <div class="col-md-1 d-flex align-items-end">
-
-            <button
-                type="button"
-                class="btn btn-danger hapus-detail">
-
-                <i class="bi bi-trash"></i>
-
-            </button>
-
-        </div>
-
-    </div>
-    `;
-
-            } else if (jenis === 'penyedia') {
+            // PENYEDIA
+            else if (jenis === 'penyedia') {
 
                 let optionPihak = '<option value="">Pilih Penyedia</option>';
 
                 pihakKetigas.forEach(function(item) {
 
                     optionPihak += `
-            <option value="${item.id}">
-                ${item.nama_perusahaan}
-            </option>
-        `;
+                <option value="${item.id}">
+                    ${item.nama_perusahaan}
+                </option>
+            `;
 
                 });
 
                 html = `
+            <div class="row mb-3 detail-row">
 
-    <div class="row mb-3 detail-row">
+                <div class="col-md-7">
+                    <label>Nama Penyedia</label>
 
-        <div class="col-md-7">
+                    <select
+                        name="detail_finansial[pihak_ketiga_id][]"
+                        class="form-select"
+                        required>
 
-            <label>Nama Penyedia</label>
+                        ${optionPihak}
 
-            <select
-                name="detail_finansial[pihak_ketiga_id][]"
-                class="form-select"
-                required>
+                    </select>
+                </div>
 
-                ${optionPihak}
+                <div class="col-md-4">
+                    <label>Nilai Temuan</label>
 
-            </select>
+                    <input
+                        type="text"
+                        name="detail_finansial[nilai][]"
+                        class="form-control"
+                        inputmode="decimal"
+                        placeholder="Contoh: 2.000.000,22">
+                </div>
 
-        </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button type="button" class="btn btn-danger hapus-detail">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
 
-        <div class="col-md-4">
-
-            <label>Nilai Temuan</label>
-
-            <input
-                type="text"
-                name="detail_finansial[nilai][]"
-                class="form-control"
-                placeholder="Nilai">
-
-        </div>
-
-        <div class="col-md-1 d-flex align-items-end">
-
-            <button
-                type="button"
-                class="btn btn-danger hapus-detail">
-
-                <i class="bi bi-trash"></i>
-
-            </button>
-
-        </div>
-
-    </div>
-
-    `;
-
-
+            </div>
+        `;
 
             }
 
-
-            listDetail.insertAdjacentHTML(
-                'beforeend',
-                html
-            );
-
-
+            listDetail.insertAdjacentHTML('beforeend', html);
 
         }
 
 
+        /*
+        |--------------------------------------------------------------------------
+        | FORMAT NILAI DETAIL FINANSIAL
+        |--------------------------------------------------------------------------
+        */
 
+        document.addEventListener('input', function(e) {
 
+            if (e.target.matches('input[name="detail_finansial[nilai][]"]')) {
 
-        document.addEventListener('click', function(e) {
-
-
-            if (e.target.closest('.hapus-detail')) {
-
-
-                e.target
-                    .closest('.detail-row')
-                    .remove();
-
+                formatAngka(e.target);
 
             }
 
+        });
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | HAPUS BARIS DETAIL
+        |--------------------------------------------------------------------------
+        */
+
+        document.addEventListener('click', function(e) {
+
+            const tombolHapus = e.target.closest('.hapus-detail');
+
+            if (tombolHapus) {
+
+                tombolHapus.closest('.detail-row').remove();
+
+            }
 
         });
     </script>
